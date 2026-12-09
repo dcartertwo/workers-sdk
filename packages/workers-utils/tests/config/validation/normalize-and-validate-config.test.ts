@@ -10918,6 +10918,11 @@ describe("normalizeAndValidateConfig()", () => {
 								audience: "api://token-exchange",
 								alg: "RS256",
 							},
+							{
+								binding: "DEV_TOKEN",
+								audience: "sts.amazonaws.com",
+								remote: true,
+							},
 						],
 					} as RawConfig,
 					undefined,
@@ -10931,6 +10936,11 @@ describe("normalizeAndValidateConfig()", () => {
 						binding: "RSA_TOKEN",
 						audience: "api://token-exchange",
 						alg: "RS256",
+					},
+					{
+						binding: "DEV_TOKEN",
+						audience: "sts.amazonaws.com",
+						remote: true,
 					},
 				]);
 				expect(diagnostics.hasErrors()).toBe(false);
@@ -10983,6 +10993,11 @@ describe("normalizeAndValidateConfig()", () => {
 								audience: "https://api.example.com",
 								alg: "HS256",
 							},
+							{
+								binding: "STRING_REMOTE",
+								audience: "https://api.example.com",
+								remote: "yes",
+							},
 						],
 					} as unknown as RawConfig,
 					undefined,
@@ -11001,7 +11016,8 @@ describe("normalizeAndValidateConfig()", () => {
 					  - "oidc_tokens[4]" bindings must have an "audience" field of 1 to 2048 printable ASCII characters with no whitespace, but got {"binding":"SPACE","audience":"https://api.example.com "}.
 					  - "oidc_tokens[5]" bindings must have an "audience" field of 1 to 2048 printable ASCII characters with no whitespace, but got {"binding":"NON_ASCII","audience":"https://api.exämple.com"}.
 					  - "oidc_tokens[6]" bindings must have an "alg" field of "ES256" or "RS256" if one is set, but got {"binding":"LOWERCASE_ALG","audience":"https://api.example.com","alg":"rs256"}.
-					  - "oidc_tokens[7]" bindings must have an "alg" field of "ES256" or "RS256" if one is set, but got {"binding":"HMAC","audience":"https://api.example.com","alg":"HS256"}."
+					  - "oidc_tokens[7]" bindings must have an "alg" field of "ES256" or "RS256" if one is set, but got {"binding":"HMAC","audience":"https://api.example.com","alg":"HS256"}.
+					  - "oidc_tokens[8]" should, optionally, have a boolean "remote" field but got {"binding":"STRING_REMOTE","audience":"https://api.example.com","remote":"yes"}."
 				`);
 			});
 

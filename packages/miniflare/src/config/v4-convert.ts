@@ -701,6 +701,14 @@ function addProductBindings(
 			dev: { remote: isRemote(binding.remoteProxyConnectionString) },
 		};
 	}
+	for (const [name, binding] of Object.entries(worker.oidcTokens ?? {})) {
+		env[name] = {
+			type: "oidc-token",
+			audience: binding.audience,
+			...(binding.alg === undefined ? {} : { alg: binding.alg }),
+			dev: { remote: isRemote(binding.remoteProxyConnectionString) },
+		};
+	}
 	for (const [name, binding] of Object.entries(
 		worker.aiSearchNamespaces ?? {}
 	)) {

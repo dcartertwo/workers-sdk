@@ -357,6 +357,10 @@ describe("convertV4MiniflareOptions", () => {
 			assets: { directory: "./public", binding: "ASSETS" },
 			browserRendering: { binding: "BROWSER", headful: true },
 			analyticsSql: { binding: "ANALYTICS" },
+			oidcTokens: {
+				TOKEN: { audience: "sts.amazonaws.com" },
+				RSA_TOKEN: { audience: "api://token-exchange", alg: "RS256" },
+			},
 			workflows: {
 				WORKFLOW: {
 					name: "workflow",
@@ -402,6 +406,17 @@ describe("convertV4MiniflareOptions", () => {
 				QUEUE: { type: "queue", name: "queue" },
 				SERVICE: { type: "worker", worker: "other-worker" },
 				ANALYTICS: { type: "analytics-sql", dev: { remote: false } },
+				TOKEN: {
+					type: "oidc-token",
+					audience: "sts.amazonaws.com",
+					dev: { remote: false },
+				},
+				RSA_TOKEN: {
+					type: "oidc-token",
+					audience: "api://token-exchange",
+					alg: "RS256",
+					dev: { remote: false },
+				},
 				ASSETS: { type: "assets" },
 				BROWSER: { type: "browser", headful: true },
 				WORKFLOW: {

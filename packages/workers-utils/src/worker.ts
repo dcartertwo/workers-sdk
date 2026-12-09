@@ -394,6 +394,7 @@ export interface CfOidcToken {
 	binding: string;
 	audience: string;
 	alg?: "ES256" | "RS256";
+	remote?: boolean;
 }
 
 export interface CfAnalyticsEngineDataset {

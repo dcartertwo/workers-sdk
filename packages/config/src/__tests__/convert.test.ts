@@ -737,6 +737,11 @@ describe("convertToWranglerConfig", () => {
 							audience: "api://token-exchange",
 							alg: "RS256",
 						},
+						DEV_TOKEN: {
+							type: "oidc-token",
+							audience: "sts.amazonaws.com",
+							dev: { remote: true },
+						},
 					},
 				},
 				containers: [],
@@ -748,6 +753,7 @@ describe("convertToWranglerConfig", () => {
 					audience: "api://token-exchange",
 					alg: "RS256",
 				},
+				{ binding: "DEV_TOKEN", audience: "sts.amazonaws.com", remote: true },
 			]);
 		});
 

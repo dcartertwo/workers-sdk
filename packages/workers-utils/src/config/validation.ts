@@ -5740,10 +5740,15 @@ const validateOidcTokenBinding: ValidatorFn = (diagnostics, field, value) => {
 		isValid = false;
 	}
 
+	if (!isRemoteValid(value, field, diagnostics)) {
+		isValid = false;
+	}
+
 	validateAdditionalProperties(diagnostics, field, Object.keys(value), [
 		"binding",
 		"audience",
 		"alg",
+		"remote",
 	]);
 
 	return isValid;

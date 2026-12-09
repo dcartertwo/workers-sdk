@@ -333,6 +333,7 @@ type WorkerOptionsBindings = Pick<
 	| "aiSearchNamespaces"
 	| "aiSearchInstances"
 	| "agentMemory"
+	| "oidcTokens"
 	| "analyticsSql"
 	| "textBlobBindings"
 	| "dataBlobBindings"
@@ -465,6 +466,7 @@ export function buildMiniflareBindingOptions(
 	);
 	const aiSearchInstanceBindings = extractBindingsOfType("ai_search", bindings);
 	const agentMemoryBindings = extractBindingsOfType("agent_memory", bindings);
+	const oidcTokenBindings = extractBindingsOfType("oidc_token", bindings);
 	const analyticsSqlBindings = extractBindingsOfType("analytics", bindings);
 	const imagesBindings = extractBindingsOfType("images", bindings);
 	const mediaBindings = extractBindingsOfType("media", bindings);
@@ -602,6 +604,10 @@ export function buildMiniflareBindingOptions(
 
 	for (const memory of agentMemoryBindings) {
 		validateBindingRemoteSetting("agent_memory", memory.remote, logger.warn);
+	}
+
+	for (const token of oidcTokenBindings) {
+		validateBindingRemoteSetting("oidc_token", token.remote, logger.warn);
 	}
 
 	for (const analytics of analyticsSqlBindings) {
@@ -758,6 +764,21 @@ export function buildMiniflareBindingOptions(
 				{
 					namespace: memory.namespace as string,
 					remoteProxyConnectionString,
+				},
+			])
+		),
+
+		// There's no local signer: only `remote: true` reaches one, as worker:<tag>:dev.
+		oidcTokens: Object.fromEntries(
+			oidcTokenBindings.map((token) => [
+				token.binding,
+				{
+					audience: token.audience,
+					alg: token.alg,
+					remoteProxyConnectionString:
+						token.remote && remoteProxyConnectionString
+							? remoteProxyConnectionString
+							: undefined,
 				},
 			])
 		),

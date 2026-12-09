@@ -630,6 +630,7 @@ function convertBindingsAndAssets(
 						binding: name,
 						audience: binding.audience,
 						alg: binding.alg,
+						remote: binding.dev?.remote,
 					})
 				);
 				break;

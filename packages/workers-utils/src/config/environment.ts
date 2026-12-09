@@ -2001,6 +2001,12 @@ export interface EnvironmentNonInheritable {
 		audience: string;
 		/** The JWS algorithm that signs the tokens. Defaults to ES256; use RS256 for verifiers that only accept RS256. */
 		alg?: "ES256" | "RS256";
+		/**
+		 * Whether the binding signs real tokens in local development, through a remote dev session of
+		 * the deployed Worker. Their subject is `worker:<script tag>:dev`, which a cloud accepts only if
+		 * its trust policy names it. The Worker must already be deployed.
+		 */
+		remote?: boolean;
 	}[];
 }
 

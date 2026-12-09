@@ -42,7 +42,6 @@ const BINDING_LOCAL_SUPPORT: Record<
 	secrets_store_secret: "local-only",
 	ratelimit: "local-only",
 	worker_loader: "local-only",
-	oidc_token: "local-only",
 
 	kv_namespace: "local-and-remote",
 	r2_bucket: "local-and-remote",
@@ -63,6 +62,8 @@ const BINDING_LOCAL_SUPPORT: Record<
 
 	vectorize: "remote",
 	mtls_certificate: "remote",
+	// No local signer yet: `remote: true` signs real tokens as worker:<tag>:dev.
+	oidc_token: "remote",
 	dispatch_namespace: "remote",
 	realtimekit: "remote",
 	otlp: "remote",

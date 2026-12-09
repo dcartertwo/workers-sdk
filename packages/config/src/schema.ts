@@ -255,6 +255,8 @@ export const KnownBindingSchema = z.discriminatedUnion("type", [
 			.max(2048)
 			.regex(/^[\x21-\x7e]+$/),
 		alg: z.enum(["ES256", "RS256"]).optional(),
+		// There's no local signer: `dev.remote` signs real tokens, as worker:<tag>:dev.
+		dev: RemoteBindingDevSchema.optional(),
 	}),
 	z
 		.strictObject({

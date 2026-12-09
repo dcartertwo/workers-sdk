@@ -546,6 +546,17 @@ const V4WorkerOptionsShapeSchema = z.object({
 			})
 		)
 		.optional(),
+	oidcTokens: z
+		.record(
+			z.string(),
+			z.object({
+				audience: z.string(),
+				alg: z.enum(["ES256", "RS256"]).optional(),
+				remoteProxyConnectionString:
+					RemoteProxyConnectionStringSchema.optional(),
+			})
+		)
+		.optional(),
 	aiSearchNamespaces: z
 		.record(
 			z.string(),
@@ -989,6 +1000,10 @@ export type V4WorkerOptionsShape = {
 	ai?: V4RemoteBindingWithName;
 	analyticsSql?: V4RemoteBindingWithName;
 	agentMemory?: Record<string, { namespace: string } & V4RemoteBinding>;
+	oidcTokens?: Record<
+		string,
+		{ audience: string; alg?: "ES256" | "RS256" } & V4RemoteBinding
+	>;
 	aiSearchNamespaces?: Record<
 		string,
 		{ namespace?: string; instance_name?: string } & V4RemoteBinding
