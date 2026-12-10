@@ -1,5 +1,13 @@
 # miniflare
 
+## 5.20261208.2
+
+### Minor Changes
+
+- [#17318](https://github.com/cloudflare/workers-sdk/pull/17318) [`af31bb3`](https://github.com/cloudflare/workers-sdk/commit/af31bb339e1f9fbe12581160fcde973991ff8f36) Thanks [@natewong1313](https://github.com/natewong1313)! - Support `clip()` and `generateToken()` options in the local Stream binding
+  
+  The local Stream binding now supports `env.STREAM.clip()`, the options accepted by `video(id).generateToken()`, and BCP 47 language validation in `video(id).captions.get()`, `captions.list(language)`, and `captions.delete()`.
+
 ## 5.20261208.1
 
 ### Minor Changes
